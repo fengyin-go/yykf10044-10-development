@@ -94,3 +94,6 @@ desktop.ini
 
 # Vite 时间戳
 *.timestamp-*.mjs
+
+# 验收脚本打包产物
+frontend/verify/*.bundle.mjs

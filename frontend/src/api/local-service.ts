@@ -50,14 +50,19 @@ export function createEntry(key: string, values: Record<string, string>): Action
 
 export function runAction(key: string, id: number, action: string): ActionResult {
   const meta = moduleMeta(key)
-  const target = domainFor(key).actionTarget(action)
-  if (!target) {
-    return { ok: false, message: `${meta.entity}没有登记「${action}」这个动作` }
-  }
+  const domain = domainFor(key)
+  const target = domain.actionTarget(action)
   const rows = listRows(key)
   const index = rows.findIndex((row) => Number(row.id) === id)
   if (index < 0) {
     return { ok: false, message: `没有找到编号为 ${id} 的${meta.entity}` }
+  }
+  if (!target) {
+    // 受控动作：不做状态流转，由模块领域按各自规则办理（如凭授权单复核）。
+    if (domain.controlledActions?.includes(action) && domain.runControlled) {
+      return domain.runControlled(rows[index], action)
+    }
+    return { ok: false, message: `${meta.entity}没有登记「${action}」这个动作` }
   }
   const hold = meta.hold
   if (hold && action === hold.action) {

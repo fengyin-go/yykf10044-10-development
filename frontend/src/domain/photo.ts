@@ -7,7 +7,7 @@ export const OPERATION_TERM = "确认照片"
 export const FIELDS = ["拍摄日期", "拍摄对象", "照片描述", "存储位置", "登记编号", "负责人", "附注"]
 export const REQUIRED_FIELDS = ["拍摄日期", "拍摄对象", "照片描述"]
 export const STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
-export const ACTION_RULES: Record<string, string> = {"确认照片": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}
+export const ACTION_RULES: Record<string, string> = {"确认照片": "已确认", "提交确认": "待确认", "撤回记录": "已撤回", "办下一张": "待确认"}
 
 export function validate(values: Record<string, string>): string[] {
   return REQUIRED_FIELDS.filter((field) => !values[field]?.trim())
